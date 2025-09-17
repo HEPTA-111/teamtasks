@@ -1,0 +1,23 @@
+<!-- teamtasks/app/templates/index.html -->
+{% extends "layout.html" %}
+{% block content %}
+<h2>Your Lists</h2>
+<a class="btn btn-success mb-3" href="{{ url_for('main.lists_new') }}">Create New List</a>
+<h4>Owned</h4>
+<ul>
+  {% for l in lists['owned'] %}
+    <li><a href="{{ url_for('main.view_list', list_id=l.id) }}">{{ l.title }}</a></li>
+  {% else %}
+    <li>No lists yet.</li>
+  {% endfor %}
+</ul>
+
+<h4>Shared</h4>
+<ul>
+  {% for l in lists['shared'] %}
+    <li><a href="{{ url_for('main.view_list', list_id=l.id) }}">{{ l.title }}</a> (owner: {{ l.owner.username }})</li>
+  {% else %}
+    <li>No shared lists.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

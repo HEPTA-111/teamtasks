@@ -1,0 +1,65 @@
+<!-- teamtasks/app/templates/list.html -->
+{% extends "layout.html" %}
+{% block content %}
+<h2>{{ list_obj.title }}</h2>
+<p>{{ list_obj.description }}</p>
+<p>Owner: {{ list_obj.owner.username }}</p>
+
+<h4>Tasks</h4>
+<ul class="list-group mb-3">
+  {% for t in list_obj.tasks %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      <div>
+        {% if t.done %}<s>{{ t.title }}</s>{% else %}{{ t.title }}{% endif %}
+        <div class="small text-muted">{{ t.description }}</div>
+      </div>
+      <div>
+        <form style="display:inline" method="post" action="{{ url_for('api.toggle_task', task_id=t.id) }}">
+          <!-- This won't work via direct POST from HTML without JS to send JSON; keep for reference -->
+        </form>
+      </div>
+    </li>
+  {% else %}
+    <li class="list-group-item">No tasks.</li>
+  {% endfor %}
+</ul>
+
+<h4>Add Task</h4>
+<form id="addTaskForm">
+  <input id="title" class="form-control mb-2" placeholder="Title" required>
+  <textarea id="desc" class="form-control mb-2" placeholder="Description"></textarea>
+  <button id="addBtn" class="btn btn-primary">Add Task</button>
+</form>
+
+<hr>
+<h4>Share</h4>
+<form method="post" action="{{ url_for('main.share_list_view', list_id=list_obj.id) }}">
+  <div class="mb-2">
+    <label>Username to share with</label>
+    <input class="form-control" name="username" required>
+  </div>
+  <div class="form-check mb-2">
+    <input class="form-check-input" type="checkbox" name="can_edit" id="canEdit">
+    <label class="form-check-label" for="canEdit">Can edit</label>
+  </div>
+  <button class="btn btn-secondary">Share</button>
+</form>
+
+<script>
+document.getElementById("addTaskForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+  const title = document.getElementById("title").value;
+  const desc = document.getElementById("desc").value;
+  const res = await fetch("/api/lists/{{ list_obj.id }}/tasks", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({title: title, description: desc})
+  });
+  if (res.ok) {
+    location.reload();
+  } else {
+    alert("Failed to add task");
+  }
+});
+</script>
+{% endblock %}
