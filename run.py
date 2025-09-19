@@ -1,4 +1,3 @@
-# teamtasks/run.py
 import sys
 from app import create_app, db
 from app.models import User

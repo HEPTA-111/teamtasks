@@ -1,23 +1,32 @@
 <!-- teamtasks/app/templates/index.html -->
 {% extends "layout.html" %}
 {% block content %}
-<h2>Your Lists</h2>
-<a class="btn btn-success mb-3" href="{{ url_for('main.lists_new') }}">Create New List</a>
-<h4>Owned</h4>
-<ul>
-  {% for l in lists['owned'] %}
-    <li><a href="{{ url_for('main.view_list', list_id=l.id) }}">{{ l.title }}</a></li>
-  {% else %}
-    <li>No lists yet.</li>
-  {% endfor %}
-</ul>
+<div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h2 style="margin:0">Your Lists</h2>
+    <a class="btn btn-primary" href="{{ url_for('main.lists_new') }}">Create New List</a>
+  </div>
+</div>
 
-<h4>Shared</h4>
-<ul>
-  {% for l in lists['shared'] %}
-    <li><a href="{{ url_for('main.view_list', list_id=l.id) }}">{{ l.title }}</a> (owner: {{ l.owner.username }})</li>
+<div class="list-collection">
+  {% for l in lists['owned'] %}
+    <div class="list-card card">
+      <h3><a href="{{ url_for('main.view_list', list_id=l.id) }}">{{ l.title }}</a></h3>
+      <p>{{ l.description }}</p>
+      <div class="small">Owner: you</div>
+    </div>
   {% else %}
-    <li>No shared lists.</li>
+    <div class="list-card card center">
+      <p class="small">No lists yet — create one to get started.</p>
+    </div>
   {% endfor %}
-</ul>
+
+  {% for l in lists['shared'] %}
+    <div class="list-card card">
+      <h3><a href="{{ url_for('main.view_list', list_id=l.id) }}">{{ l.title }}</a></h3>
+      <p>{{ l.description }}</p>
+      <div class="small">Owner: {{ l.owner.username }}</div>
+    </div>
+  {% endfor %}
+</div>
 {% endblock %}

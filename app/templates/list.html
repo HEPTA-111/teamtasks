@@ -1,65 +1,78 @@
 <!-- teamtasks/app/templates/list.html -->
 {% extends "layout.html" %}
 {% block content %}
-<h2>{{ list_obj.title }}</h2>
-<p>{{ list_obj.description }}</p>
-<p>Owner: {{ list_obj.owner.username }}</p>
-
-<h4>Tasks</h4>
-<ul class="list-group mb-3">
-  {% for t in list_obj.tasks %}
-    <li class="list-group-item d-flex justify-content-between align-items-center">
-      <div>
-        {% if t.done %}<s>{{ t.title }}</s>{% else %}{{ t.title }}{% endif %}
-        <div class="small text-muted">{{ t.description }}</div>
-      </div>
-      <div>
-        <form style="display:inline" method="post" action="{{ url_for('api.toggle_task', task_id=t.id) }}">
-          <!-- This won't work via direct POST from HTML without JS to send JSON; keep for reference -->
-        </form>
-      </div>
-    </li>
-  {% else %}
-    <li class="list-group-item">No tasks.</li>
-  {% endfor %}
-</ul>
-
-<h4>Add Task</h4>
-<form id="addTaskForm">
-  <input id="title" class="form-control mb-2" placeholder="Title" required>
-  <textarea id="desc" class="form-control mb-2" placeholder="Description"></textarea>
-  <button id="addBtn" class="btn btn-primary">Add Task</button>
-</form>
-
-<hr>
-<h4>Share</h4>
-<form method="post" action="{{ url_for('main.share_list_view', list_id=list_obj.id) }}">
-  <div class="mb-2">
-    <label>Username to share with</label>
-    <input class="form-control" name="username" required>
+<div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <div>
+      <h2 class="page-title">{{ list_obj.title }}</h2>
+      <div class="small">Owner: {{ list_obj.owner.username }}</div>
+    </div>
+    <div>
+      {% if list_obj.owner_id == current_user.id %}
+        <span class="share-badge">You own this list</span>
+      {% else %}
+        <span class="small">Shared list</span>
+      {% endif %}
+    </div>
   </div>
-  <div class="form-check mb-2">
-    <input class="form-check-input" type="checkbox" name="can_edit" id="canEdit">
-    <label class="form-check-label" for="canEdit">Can edit</label>
-  </div>
-  <button class="btn btn-secondary">Share</button>
-</form>
 
-<script>
-document.getElementById("addTaskForm").addEventListener("submit", async function(e){
-  e.preventDefault();
-  const title = document.getElementById("title").value;
-  const desc = document.getElementById("desc").value;
-  const res = await fetch("/api/lists/{{ list_obj.id }}/tasks", {
-    method: "POST",
-    headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({title: title, description: desc})
-  });
-  if (res.ok) {
-    location.reload();
-  } else {
-    alert("Failed to add task");
-  }
-});
-</script>
+  <p class="small" style="margin-top:12px;">{{ list_obj.description }}</p>
+</div>
+
+<div class="card">
+  <h4 style="margin-top:0;">Tasks</h4>
+  <div id="tasksContainer">
+    <ul class="list-group">
+      {% for t in list_obj.tasks %}
+        <li class="task-item {% if t.done %}done{% endif %}" data-task-id="{{ t.id }}">
+          <div class="meta">
+            <div class="title">{{ t.title }}</div>
+            <div class="desc">{{ t.description }}</div>
+          </div>
+
+          <div class="action-group">
+            <!-- Toggle button -->
+            <button class="icon-btn js-toggle" data-task-id="{{ t.id }}" data-done="{{ 'true' if t.done else 'false' }}" title="Toggle done">
+              {% if t.done %}
+                ✓
+              {% else %}
+                ○
+              {% endif %}
+            </button>
+
+            {% if can_edit %}
+              <button class="icon-btn js-delete" data-task-id="{{ t.id }}" title="Delete task">🗑</button>
+            {% endif %}
+          </div>
+        </li>
+      {% else %}
+        <li class="task-item small">No tasks yet.</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <!-- inline add form uses data-list-id for JS -->
+  <form id="addTaskForm" class="inline-form" data-list-id="{{ list_obj.id }}">
+    <input id="title" class="form-control" placeholder="Task title" required>
+    <input id="desc" class="form-control" placeholder="Short description (optional)">
+    <button id="addBtn" class="btn btn-primary" type="submit">Add</button>
+  </form>
+</div>
+
+{% if list_obj.owner_id == current_user.id %}
+<div class="card">
+  <h4>Share this list</h4>
+  <form method="post" action="{{ url_for('main.share_list_view', list_id=list_obj.id) }}">
+    <div class="mb-2">
+      <label>Username</label>
+      <input class="form-control" name="username" required>
+    </div>
+    <div class="form-check mb-2">
+      <input class="form-check-input" type="checkbox" name="can_edit" id="canEdit">
+      <label class="form-check-label" for="canEdit">Can edit</label>
+    </div>
+    <button class="btn btn-secondary">Share</button>
+  </form>
+</div>
+{% endif %}
 {% endblock %}
