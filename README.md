@@ -4,24 +4,6 @@ A minimal, collaborative task-list web application built with Flask.
 
 This repository contains a lightweight application for creating, sharing, and managing task lists. It includes a small reusable Python client library (`lib/tasklib`), unit tests, and a short demo script. It was designed to satisfy the B144 Software Design & Modelling assignment requirements, including runnable code, UML/architecture documentation, test evidence, and a short demo.
 
-## Table of Contents
-
--   [Features](#features)
--   [Tech Stack](#tech-stack)
--   [Repository Structure](#repository-structure)
--   [Quick Start (Development)](#quick-start-development)
--   [Run Server (Detailed Notes)](#run-server-detailed-notes)
--   [API Endpoints](#api-endpoints)
--   [Reusable Client Library (lib/tasklib)](#reusable-client-library-libtasklib)
--   [Testing](#testing)
--   [Design & Architecture](#design--architecture)
--   [UML & Diagrams](#uml--diagrams)
--   [Contribution & Commit Guidelines](#contribution--commit-guidelines)
--   [Demo & Deliverables Checklist](#demo--deliverables-checklist)
--   [Known Limitations & Future Work](#known-limitations--future-work)
--   [License](#license)
--   [Contact](#contact)
-
 ## Features
 
 -   **User Management:** Registration and login with session-based authentication via Flask-Login.
@@ -41,26 +23,6 @@ This repository contains a lightweight application for creating, sharing, and ma
 -   **Testing:** `pytest`
 -   **Client Library:** `requests`
 
-## Repository Structure
-
-/teamtasks
-├── app/
-│   ├── init.py          # App factory, DB setup, login manager
-│   ├── models.py            # SQLAlchemy models: User, TaskList, Task, etc.
-│   ├── routes.py            # Blueprints: auth, main, api
-│   ├── services.py          # Business logic and repository functions
-│   ├── templates/           # Jinja2 templates
-│   └── static/              # CSS and JS files
-├── lib/
-│   └── tasklib/
-│       ├── init.py
-│       ├── api.py           # TaskAPI client class
-│       └── models.py        # Dataclasses for API responses
-├── tests/
-│   └── test_services.py     # Unit tests
-├── README.md
-├── requirements.txt
-└── run.py                   # CLI script to init DB and run the server
 
 ## Quick Start (Development)
 
@@ -146,7 +108,7 @@ The `lib/tasklib` directory contains a small, dependency-light Python client for
 from lib.tasklib.api import TaskAPI
 
 # Initialize the client
-api = TaskAPI("[http://127.0.0.1:5000](http://127.0.0.1:5000)")
+api = TaskAPI("http://127.0.0.1:5000")
 
 # Authenticate
 api.login("admin", "adminpass")
@@ -156,8 +118,10 @@ lists = api.get_lists()
 print(lists)
 
 # Create a new task in the first owned list
-if lists and lists[0]:
+if lists and hasattr(lists[0], "id"):
     api.create_task(lists[0].id, "New task from script", "This is an optional description.")
+```
+
 
 ## API Details
 
