@@ -1,0 +1,102 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/python*/site-packages/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+*.egg
+*.whl
+
+# Virtual environment
+venv/
+env/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+.pytest_cache/
+coverage.xml
+nosetests.xml
+
+# PyCharm / IntelliJ
+.idea/
+
+# VS Code
+.vscode/
+
+# Mac / Windows files
+.DS_Store
+Thumbs.db
+
+# SQLite DB (local)
+teamtasks.db
+*.db
+*.sqlite3
+
+# Flask instance folder
+instance/
+*.env
+.env
+
+# Local settings / secret files
+secrets.yml
+*.pem
+*.key
+
+# Logs
+*.log
+logs/
+debug.log
+
+# Static build artifacts (if any)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Generated documentation
+docs/_build/
+
+# Editor temp files
+*~
+*.swp
+*.swo
+
+# Coverage and reports
+coverage/
+coverage.*
+.prof
+
+# Python bytecode cache folders
+__pycache__/
+.pytest_cache/
+
+# Misc
+.DS_Store
