@@ -1,16 +1,12 @@
-// teamtasks/app/static/js/main.js
-// Handles adding tasks, toggling done state and deleting tasks (uses the REST API).
-// Designed to be small, robust and fallback-safe (reloads when needed).
-
 document.addEventListener("DOMContentLoaded", function () {
-  // Helper: fetch with JSON and include cookies
+
   const jsonFetch = (url, opts = {}) => {
     const headers = opts.headers || {};
     headers["Content-Type"] = "application/json";
     return fetch(url, Object.assign({ credentials: "same-origin", headers }, opts));
   };
 
-  // Add task form (present on list.html)
+
   const addForm = document.getElementById("addTaskForm");
   if (addForm) {
     addForm.addEventListener("submit", async function (e) {
@@ -35,7 +31,7 @@ document.addEventListener("DOMContentLoaded", function () {
           addBtn.disabled = false;
           return;
         }
-        // Option: append to DOM quickly (simple approach: reload)
+
         location.reload();
       } catch (err) {
         console.error(err);
@@ -45,7 +41,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Event delegation for task actions (toggle & delete)
   const tasksContainer = document.getElementById("tasksContainer");
   if (tasksContainer) {
     tasksContainer.addEventListener("click", async function (e) {
@@ -64,7 +59,7 @@ document.addEventListener("DOMContentLoaded", function () {
             toggleBtn.disabled = false;
             return;
           }
-          // quick UI update:
+
           const item = document.querySelector(`.task-item[data-task-id='${taskId}']`)
           if (item) item.classList.toggle("done", !currentlyDone);
           toggleBtn.dataset.done = (!currentlyDone).toString();
@@ -92,7 +87,7 @@ document.addEventListener("DOMContentLoaded", function () {
             delBtn.disabled = false;
             return;
           }
-          // remove DOM node
+
           const item = document.querySelector(`.task-item[data-task-id='${taskId}']`);
           if (item) item.remove();
         } catch (err) {
@@ -105,7 +100,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Simple toast function
   function showToast(msg) {
     let el = document.getElementById("simpleToast");
     if (!el) {

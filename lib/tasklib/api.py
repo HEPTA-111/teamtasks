@@ -1,9 +1,3 @@
-# teamtasks/lib/tasklib/api.py
-"""
-Simple API client wrapper for the TeamTasks app.
-This is a small reusable library to interact with the app's REST endpoints.
-It uses the requests.Session so it can handle login cookies if used from a script.
-"""
 import requests
 from .models import TaskData, ListData
 
@@ -13,7 +7,6 @@ class TaskAPI:
         self.session = requests.Session()
 
     def login(self, username, password):
-        # login via form POST (keeps session cookie)
         url = f"{self.base_url}/login"
         r = self.session.post(url, data={"username": username, "password": password}, allow_redirects=False)
         return r.status_code in (200, 302)

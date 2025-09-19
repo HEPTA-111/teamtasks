@@ -1,15 +1,3 @@
-# teamtasks/app/routes.py
-"""
-Routes / Blueprints for TeamTasks application.
-
-Blueprints:
- - auth_bp : authentication (register, login, logout)
- - main_bp : main HTML views (index, create list, view list, share)
- - api_bp  : JSON API used by the frontend JS and reusable client
-
-Note: api_bp is registered with url_prefix="/api" in app factory.
-"""
-
 from flask import (
     Blueprint,
     render_template,
@@ -45,9 +33,6 @@ auth_bp = Blueprint("auth", __name__, template_folder="templates")
 main_bp = Blueprint("main", __name__, template_folder="templates")
 api_bp = Blueprint("api", __name__)
 
-# -----------------------
-# Authentication routes
-# -----------------------
 @auth_bp.route("/register", methods=["GET", "POST"])
 def register():
     """Register a new user. On success redirect to login."""
@@ -76,7 +61,6 @@ def login():
         user = get_user_by_username(username)
         if user and user.check_password(password):
             login_user(user)
-            # Next param optional: redirect to next page if present
             next_url = request.args.get("next")
             return redirect(next_url or url_for("main.index"))
         flash("Invalid credentials.")
@@ -90,9 +74,6 @@ def logout():
     return redirect(url_for("auth.login"))
 
 
-# -----------------------
-# Main HTML views
-# -----------------------
 @main_bp.route("/")
 @login_required
 def index():
@@ -131,16 +112,13 @@ def view_list(list_id):
     """
     l = TaskList.query.get_or_404(list_id)
 
-    # Permission to VIEW: owner or shared to the user
     is_owner = (l.owner_id == current_user.id)
     is_shared_view = any(s.user_id == current_user.id for s in l.shares)
     if not (is_owner or is_shared_view):
         abort(403)
 
-    # Permission to EDIT: owner OR share entry with can_edit True
     can_edit = is_owner or any((s.user_id == current_user.id and s.can_edit) for s in l.shares)
 
-    # Render template and pass computed can_edit flag
     return render_template("list.html", list_obj=l, can_edit=can_edit)
 
 
@@ -152,7 +130,6 @@ def share_list_view(list_id):
     Expects 'username' and an optional 'can_edit' checkbox from the form.
     """
     l = TaskList.query.get_or_404(list_id)
-    # only list owner can share
     if l.owner_id != current_user.id:
         abort(403)
 
@@ -167,15 +144,13 @@ def share_list_view(list_id):
         flash("User not found.")
         return redirect(url_for("main.view_list", list_id=list_id))
 
-    # perform share (service will create or update existing share)
     share_list(list_id, target.id, can_edit=can_edit)
     flash(f"List shared with {username}.")
     return redirect(url_for("main.view_list", list_id=list_id))
 
 
-# -----------------------
+
 # JSON API endpoints (mounted under /api)
-# -----------------------
 # Note: these endpoints require login and rely on session cookie (same-origin)
 @api_bp.route("/lists", methods=["GET"])
 @login_required

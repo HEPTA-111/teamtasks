@@ -25,5 +25,4 @@ if __name__ == "__main__":
         init_db()
         print("DB initialized.")
         sys.exit(0)
-    # Start dev server
     app.run(debug=True)

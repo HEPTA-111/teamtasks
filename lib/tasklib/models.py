@@ -1,4 +1,3 @@
-# teamtasks/lib/tasklib/models.py
 from dataclasses import dataclass
 
 @dataclass

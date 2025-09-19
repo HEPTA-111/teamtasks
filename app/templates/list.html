@@ -1,4 +1,3 @@
-<!-- teamtasks/app/templates/list.html -->
 {% extends "layout.html" %}
 {% block content %}
 <div class="card">
@@ -31,7 +30,6 @@
           </div>
 
           <div class="action-group">
-            <!-- Toggle button -->
             <button class="icon-btn js-toggle" data-task-id="{{ t.id }}" data-done="{{ 'true' if t.done else 'false' }}" title="Toggle done">
               {% if t.done %}
                 ✓
@@ -51,7 +49,6 @@
     </ul>
   </div>
 
-  <!-- inline add form uses data-list-id for JS -->
   <form id="addTaskForm" class="inline-form" data-list-id="{{ list_obj.id }}">
     <input id="title" class="form-control" placeholder="Task title" required>
     <input id="desc" class="form-control" placeholder="Short description (optional)">

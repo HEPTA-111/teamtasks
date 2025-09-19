@@ -1,4 +1,4 @@
-# teamtasks/app/services.py
+
 from . import db
 from .models import User, TaskList, Task, ListShare
 from sqlalchemy.exc import IntegrityError
@@ -26,7 +26,6 @@ def create_list(owner: User, title: str, description: str = ""):
     return tl
 
 def get_user_lists(user: User):
-    # lists owned plus lists shared to them
     owned = TaskList.query.filter_by(owner_id=user.id).all()
     shared_list_ids = [s.list_id for s in user_shares(user)]
     shared = TaskList.query.filter(TaskList.id.in_(shared_list_ids)).all() if shared_list_ids else []
